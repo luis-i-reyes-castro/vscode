@@ -51,17 +51,18 @@ Those match Cursor's numpad zoom shortcuts and do not depend on the layout.
 
 ## Which mouse
 
-The service listens only to the device named `Logitech USB Receiver Mouse`.
-That is the Lift on its Logi Bolt receiver (`046d:c548`).
-The Bolt receiver does not expose the product name, so the node is generic.
-The other receiver on this machine is Unifying (`046d:c534`) and its mouse is `Logitech Wireless Mouse`, which is left alone.
+The service listens to two names.
+`Logitech MX Vertical` is the MX Vertical on the Unifying receiver (`046d:c52b`, mouse product `046d:407b`).
+`Logitech USB Receiver Mouse` is the Lift on its Logi Bolt receiver (`046d:c548`).
+The Bolt receiver does not expose the product name, so that node is generic.
+The other mouse on the Unifying receiver (`046d:c534`), `Logitech Wireless Mouse`, is left alone.
 
 The service line is:
 ```text
-xremap --mouse --watch=config,device --device "Logitech USB Receiver Mouse" ~/.config/xremap/config.yml
+xremap --mouse --watch=config,device --device "Logitech MX Vertical" --device "Logitech USB Receiver Mouse" ~/.config/xremap/config.yml
 ```
 
-For another mouse, change the `--device` argument to that device's name.
+For another mouse, add another `--device` argument with that device's name.
 Find the name by clicking a thumb button while this is running:
 ```bash
 RUST_LOG=debug xremap --mouse ~/.config/xremap/config.yml
@@ -71,8 +72,7 @@ Each click logs `BTN_SIDE` or `BTN_EXTRA`.
 `xremap --list-devices` prints the names.
 `/proc/bus/input/devices` is the other place to look: the mouse node is the `N: Name=` whose `H: Handlers=` includes the event xremap selected.
 
-The MX Vertical uses Unifying or Bluetooth, not the Lift's Bolt receiver, so it will not be `Logitech USB Receiver Mouse`.
-Point `--device` at its name after it is paired.
+The MX Vertical's node is named `Logitech MX Vertical`, which is already one of the `--device` arguments.
 If two mice share one generic name, use the stable symlink under `/dev/input/by-path/` or `/dev/input/by-id/` instead of the name.
 xremap accepts a device path, including those symlinks, as well as a name.
 
