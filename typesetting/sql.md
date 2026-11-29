@@ -92,16 +92,6 @@ Example:
 * Use short aliases that reflect the table name or existing convention.
 * Qualify selected columns and `WHERE` columns when more than one table is involved.
 * Prefer explicit `JOIN ... ON ...` over implicit joins.
-* Group boolean predicates with parentheses when combining `AND` and `OR`.
-* Keep optional filters readable:
-  ```sql
-  WHERE
-    ( inv.business_id = @business_id ) AND
-    (
-      ( NULLIF( @status, '') IS NULL                ) OR
-      ( inv.status           = NULLIF( @status, '') )
-    )
-  ```
 * Prefer `RETURNING` for insert/update queries when the caller needs generated
   IDs or updated values and the dialect supports it.
 * In upsert statements, keep update assignments in a vertical `SET` block.
@@ -109,6 +99,55 @@ Example:
   the attempted insert.
 * Use `COALESCE( @param, table.column )` only when `NULL` means "keep existing
   value"; do not use it when `NULL` is a meaningful update.
+
+### Boolean Expressions
+
+Apply these rules recursively to compound boolean expressions, including conditions in `WHERE`, `HAVING`, `ON`, `CASE WHEN`, and `CHECK`.
+
+* Format compound expressions vertically at every nesting level, even when they fit within 92 characters.
+* Put each individual predicate in its own parentheses and on its own line.
+* Enclose each nested compound group in parentheses, with the opening and closing parentheses on separate lines.
+  Indent its contents by two spaces.
+* Place connecting `AND` or `OR` at the end of the preceding predicate or closing-parenthesis line.
+* Within each group, align comparison operators—including `IS NULL` and `IS NOT NULL`—and closing parentheses where practical.
+  Align each group independently.
+* Treat `EXISTS (...)` as a predicate too: give it an enclosing parenthesis block and expand its subquery vertically.
+  Apply the same rules to conditions inside the subquery.
+* Preserve explicit parentheses even when SQL operator precedence makes them optional.
+
+For example:
+```sql
+WHERE
+  (
+    (
+      ( @ruc::TEXT IS NOT NULL ) AND
+      ( biz.ruc    = @ruc      )
+    ) OR
+    (
+      ( @ruc::TEXT  IS NULL    ) AND
+      ( gcc.id_biz  IS NULL    ) AND
+      ( gcc.id_user = @id_user )
+    )
+  ) AND
+  ( gcc.id = @id_connection );
+```
+
+For a predicate containing a subquery:
+```sql
+WHERE
+  ( @ruc::TEXT IS NOT NULL ) AND
+  (
+    EXISTS (
+      SELECT
+        1
+      FROM
+        public.businesses AS biz
+      WHERE
+        ( biz.id  = gcc.id_biz ) AND
+        ( biz.ruc = @ruc       )
+    )
+  );
+```
 
 ### Joins
 
