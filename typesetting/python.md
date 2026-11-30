@@ -111,6 +111,35 @@ However, I prefer to **add extra spaces in specific places** for better readabil
   * `if condition :`
   * `for item in list_of_items :`
 
+#### Boolean Conditions
+
+Apply these rules recursively to compound conditions using `and` or `or`, including `if`, `elif`, `while`, conditional expressions, and conditions inside comprehensions or `any()` / `all()`.
+
+* Format compound conditions vertically, even when they fit within 92 characters.
+* Wrap the complete condition in parentheses and put each individual condition in its own parentheses on a separate line.
+  Use spaces inside single-line condition parentheses: `( value is not None )`.
+* Put each nested group's opening and closing parentheses on separate lines, and indent its contents by four spaces.
+* Place connecting `and` or `or` at the end of the preceding condition or closing-parenthesis line.
+* Within each group, align comparison operators—including `is`, `is not`, `in`, and `not in`—and closing parentheses where practical.
+  Align each group independently and prefer wrapping over exceeding 92 characters.
+* Keep negation attached to what it negates: `( not value )` for one condition, or `not (` followed by the expanded group.
+* Preserve explicit parentheses even when Python's precedence makes them optional.
+  Preserve evaluation order and short-circuit behavior; do not reorder conditions merely to improve alignment.
+* A single simple condition may remain compact, such as `if existing :` or `if value is None :`.
+
+For example:
+```python
+if (
+    ( existing["id_calendar"] != payload.calendar_id ) or
+    ( existing["operation"]   != payload.operation   ) or
+    (
+        ( payload.event_id     is not None         ) and
+        ( existing["id_event"] != payload.event_id )
+    )
+) :
+    raise ValueError("Request does not match the saved operation.")
+```
+
 ### Lists, Tuples, Dictionaries, and Sets
 
 * For single-line nonempty collection literals, leave a space after the opening delimiter and before the closing delimiter.
