@@ -11,6 +11,9 @@ REPOS=(
   "sofia-server/backend/case_handlers/da_assistant"
   "sofia-server/backend/case_handlers/ieced"
   "sofia-server/backend/case_handlers/tia_chatbots"
+  "tia-wa-listener"
+  "tia-wa-worker"
+  "pm-ekg"
   "tv_model_guided"
 )
 
