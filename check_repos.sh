@@ -39,6 +39,7 @@ for repo in "${REPOS[@]}"; do
     read -r ahead behind <<< "$(git rev-list --left-right --count HEAD...FETCH_HEAD)"
     stash_list="$(git -c color.ui=false stash list)"
     if (( ahead > 0 || behind > 0 )) ||
+      ! git diff --quiet ||
       [[ -n "$(git ls-files --others --exclude-standard)" ]] ||
       [[ -n "$stash_list" ]]; then
       printf '\033[93m'
