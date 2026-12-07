@@ -163,6 +163,12 @@ if (
   * `[ item for item in items ]`
   * `{ key : value for key, value in items }`
 
+### Selecting Values
+
+* Avoid `next()`, especially `next( ... for ... if ... )` for finding a matching value.
+* Use `dict.get()` for keyed lookups, direct indexing for an existing nonempty list, or an explicit `for` loop with `break` for the first match.
+* Make the no-match case explicit; do not hide ordinary selection behind iterator machinery.
+
 ## Iterable/Dict Unpacking
 
 * When unpacking values in calls or displays do wrap expressions after `*` or `**` in parentheses, EXCEPT for parameter declarations such as `*args` or `**kwargs`.
@@ -186,6 +192,16 @@ if (
 
 ### Function and Method Calls
 
+* For any multiline call with three or more arguments, explicitly name each argument, put one argument per line, and align the `=` signs.
+  Count positional and keyword arguments together.
+  Preserve positional-only arguments and variadic unpacking when the called API requires them; do not invent keyword names or change its signature just for formatting.
+  ```python
+  result = StockOrderDeaggregationResponse(
+      success = True,
+      orden   = order,
+      lineas  = sources,
+  )
+  ```
 * No argument: `function()`
 * Single argument:
   * Leave no spaces.
