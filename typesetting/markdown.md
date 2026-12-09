@@ -33,3 +33,8 @@ Configured `backend/.dockerignore` prevents nested `.env`/`.git data`, caches, l
   * [SQL](sql.md)
   * [Typescript](typescript.md) (only for `sofia-server`'s frontend)
 * If the code block is preceded by text referring to the code, e.g., "Run the code below:", do not leave a space between the text and the code block.
+* Give the opening fence, closing fence, and code contents the same base indentation, preserving any additional indentation required by the code itself.
+  Inside lists, choose an even indentation that also preserves the list nesting; for a numbered item such as `1.`, use four spaces rather than three.
+* **Cursor Preview workaround:** Use an even number of leading spaces for fenced code blocks: 0, 2, 4, etc.
+  Three-space-indented code blocks have been observed to disappear from Cursor's Markdown Preview.
+  This is a renderer workaround, not a general Markdown syntax requirement.
