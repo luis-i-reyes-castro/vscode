@@ -14,6 +14,15 @@
 		{ "path": "../pm-ekg" },
 		{ "path": "../tv_model_guided" },
 	],
+	"extensions": {
+		"recommendations": [
+			"ms-python.python",
+			"ms-python.vscode-pylance",
+			"ms-toolsai.jupyter",
+			"openai.chatgpt",
+			"supabase.postgrestools",
+		],
+	},
 	"settings": {
 		
 		// PYTHON VIRTUAL ENVIRONMENT
@@ -84,6 +93,19 @@
 		"markdown.preview.scrollEditorWithPreview": false,
 		"markdown.preview.scrollPreviewWithEditor": false,
 		
+		// Python / Pylance (VS Code)
+		"python.analysis.autoImportCompletions": true,
+		"python.analysis.diagnosticMode": "openFilesOnly",
+		"python.analysis.diagnosticSeverityOverrides": {
+			"reportGeneralTypeIssues": "none",
+		},
+		"python.analysis.extraPaths": [
+			"${env:HOME}/sofia-utils",
+			"${env:HOME}/wa-agents",
+			"${env:HOME}/sofia-server/backend",
+		],
+		"python.analysis.typeCheckingMode": "off",
+		
 		// SQL
 		"[sql]": {
 			"editor.tabSize": 2,
@@ -99,7 +121,7 @@
 		"workbench.editorAssociations": {
 			"*.svg": "default",
 		},
-		"workbench.sideBar.location": "right",
+		"workbench.sideBar.location": "left",
 	
 	},
 }

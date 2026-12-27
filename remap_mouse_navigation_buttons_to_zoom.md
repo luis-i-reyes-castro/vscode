@@ -4,8 +4,8 @@ Cursor on Ubuntu cannot bind the side buttons itself.
 On Wayland those buttons arrive as mouse buttons, and Cursor hard-wires button 4 to Back and button 5 to Forward.
 The View → Zoom In and Zoom Out commands stay on the keyboard: `Ctrl+Equal` and `Ctrl+Minus`.
 
-This machine uses [xremap](https://github.com/xremap/xremap) to turn those buttons into those shortcuts while a Cursor window is focused.
-Outside Cursor, the buttons still go back and forward.
+This machine uses [xremap](https://github.com/xremap/xremap) to turn those buttons into those shortcuts while a Cursor or VS Code window is focused.
+Outside those editors, the buttons still go back and forward.
 The same mapping fits any mouse whose navigation buttons show up as `BTN_SIDE` (back) and `BTN_EXTRA` (forward), including the Logitech MX Vertical.
 
 Verified with a Logitech Lift on Ubuntu 24.04 LTS (GNOME Shell 46, Wayland), Cursor 30.30.14, and xremap 0.15.18.
@@ -32,17 +32,20 @@ On the Lift, back is the lower thumb button and forward is the upper one.
 
 ```yaml
 keymap:
-  - name: Cursor zoom
+  - name: Cursor and VS Code zoom
     application:
       only:
         - Cursor
         - cursor
+        - com.microsoft.VSCode
     remap:
       BTN_SIDE: C-MINUS
       BTN_EXTRA: C-EQUAL
 ```
 
 `Cursor` is the window class from Cursor's `StartupWMClass`.
+`com.microsoft.VSCode` is the VS Code application name reported by xremap on this GNOME Wayland session.
+The existing `lift-cursor-zoom.service` serves both editors; its name is unchanged.
 Swap the two remap lines if a mouse labels the buttons the other way.
 xremap is started with `--watch=config,device`, so saving this file applies the change without a restart.
 
