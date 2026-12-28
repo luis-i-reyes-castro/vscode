@@ -106,6 +106,9 @@
 		],
 		"python.analysis.typeCheckingMode": "off",
 		
+		// Postgres Language Server
+		"postgres-language-server.configFile": "${env:HOME}/sofia-server/postgres-language-server.jsonc",
+		
 		// SQL
 		"[sql]": {
 			"editor.tabSize": 2,
