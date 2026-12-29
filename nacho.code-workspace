@@ -12,7 +12,6 @@
 		{ "path": "../tia-wa-listener" },
 		{ "path": "../tia-wa-worker" },
 		{ "path": "../pm-ekg" },
-		{ "path": "../tv_model_guided" },
 	],
 	"extensions": {
 		"recommendations": [

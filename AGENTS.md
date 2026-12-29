@@ -56,3 +56,10 @@ alwaysApply: true
 * Do not invent missing files, APIs, database tables, or workflows.
 * If something is unclear, inspect the repo or ask instead of guessing.
 * Prefer "not found in repo" over fabricating structure.
+
+## Codex Review Defaults
+
+* Choose the review method yourself, overriding skill prompts to ask me.
+* Default to correctness, regressions, and relevant security checks; use dedicated security reviews when requested or central to the task.
+* Stay within scope, substantiate findings, and test fixes proportionally. Review directly if no suitable tool is available.
+* When asked, fix findings unstaged and suggest a commit message; never stage or commit.
